@@ -30,7 +30,7 @@ function virsus($pavadinimas) {
 <link rel="stylesheet" href="https://www.w3schools.com/lib/w3.css">
 <style type="text/css">
 body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #eef1f7; color: #2b2f3a; margin: 0; }
-.virsus { background: linear-gradient(90deg, #1e2a4a, #3b5bdb); color: #fff; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.virsus { background: linear-gradient(90deg, #008000, #3b5bdb); color: #fff; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .virsus a { color: #fff; text-decoration: none; padding: 16px 12px; display: inline-block; opacity: .85; }
 .virsus a:hover { opacity: 1; background: rgba(255,255,255,.14); }
 .logo { font-size: 20px; font-weight: 700; margin-right: 24px; }
@@ -70,7 +70,7 @@ form.vidinis button { padding: 7px 12px; }
 .mygtukas.pilkas { background: #e7ecff; color: #3b5bdb; }
 .tuscia { color: #889; text-align: center; padding: 20px; }
 </style></head><body>
-<div class="virsus"><div><span class="logo">&#9881; Užsakymų sistema</span>';
+<div class="virsus"><div><span class="logo">Užsakymų sistema</span>';
     if (isset($_SESSION['vartotojas'])) {
         $r = $_SESSION['vartotojas']['role'];
         if ($r == 'administratorius') { echo '<a href="administratorius.php#uzsakymai">Užsakymai</a><a href="administratorius.php#paslaugos">Paslaugos</a><a href="administratorius.php#vartotojai">Vartotojai</a><a href="ataskaitos.php">Ataskaitos</a>'; }

@@ -35,6 +35,6 @@ virsus("Prisijungimas");
     <button name="prisijungti">Prisijungti</button>
   </form>
 </div>
-<p style="color:#667">Užsakymų priėmimo ir vykdymo sistema<br>Autorius: [Vardas Pavardė]</p>
+<p style="color:#667">Užsakymų priėmimo ir vykdymo sistema<br>Autorius: Nedas Liutkus</p>
 </div>
 <?php apacia(); ?>
