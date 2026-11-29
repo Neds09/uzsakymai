@@ -1,18 +1,14 @@
 <?php
 session_start();
-// Prisijungimas prie MySQL (VM: stud / stud)
-$jungtis = mysqli_connect("localhost", "stud", "stud", "uzsakymai");
+$jungtis = mysqli_connect("localhost", "root", "", "uzsakymai");
 if (!$jungtis) { die("Nepavyko prisijungti: " . mysqli_connect_error()); }
 mysqli_set_charset($jungtis, "utf8mb4");
 
 $busenos = array('nauja'=>'Nauja', 'priskirta'=>'Priskirta', 'vykdoma'=>'Vykdoma', 'ivykdyta'=>'Įvykdyta');
 $roles = array('administratorius'=>'Administratorius', 'technikas'=>'Technikas', 'klientas'=>'Klientas');
 
-// saugus teksto išvedimas
 function saugiai($t) { return htmlspecialchars($t, ENT_QUOTES, 'UTF-8'); }
-// saugus teksto įrašymas į SQL
 function valyti($t) { global $jungtis; return mysqli_real_escape_string($jungtis, trim($t)); }
-// grąžina visas SELECT eilutes masyvu
 function eilutes($uzklausa) {
     global $jungtis;
     $r = mysqli_query($jungtis, $uzklausa);
@@ -21,16 +17,12 @@ function eilutes($uzklausa) {
     while ($eilute = mysqli_fetch_assoc($r)) { $m[] = $eilute; }
     return $m;
 }
-// ar prisijungęs reikiamas vartotojas
 function tik_role($role) {
     if (!isset($_SESSION['vartotojas']) || $_SESSION['vartotojas']['role'] != $role) { header("Location: index.php"); exit; }
 }
-// pranešimas po sėkmingos operacijos
 function zinute($tekstas) { $_SESSION['pranesimas'] = $tekstas; }
-// spalvotas būsenos ženkliukas
 function zymekle($b) { global $busenos; return '<span class="zymekle ' . $b . '">' . $busenos[$b] . '</span>'; }
 
-// puslapio viršus (CSS: išorinis W3 + globalūs stiliai)
 function virsus($pavadinimas) {
     global $roles;
     echo '<!DOCTYPE html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
