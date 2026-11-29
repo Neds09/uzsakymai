@@ -3,17 +3,14 @@ include "nustatymai.php";
 tik_role("administratorius");
 
 $klaida = "";
-// formų laukų reikšmės (kad po klaidos jos liktų formoje)
 $vardas = ""; $el = ""; $tipas = ""; $pav = ""; $kaina = "";
 
-// ---------- 1. VARTOTOJO REGISTRAVIMAS ----------
 if (isset($_POST['registruoti'])) {
     $vardas = trim($_POST['vardas']);
     $el = trim($_POST['elPastas']);
     $slaptazodis = $_POST['slaptazodis'];
     $tipas = $_POST['tipas'];
 
-    // tikriname įvestus duomenis
     if (strlen($vardas) < 3) {
         $klaida = "Vardas turi būti bent 3 simbolių.";
     } elseif (!filter_var($el, FILTER_VALIDATE_EMAIL)) {
@@ -23,12 +20,10 @@ if (isset($_POST['registruoti'])) {
     } elseif ($tipas != "technikas" && $tipas != "klientas") {
         $klaida = "Pasirinkite vartotojo tipą.";
     } else {
-        // ar toks el. paštas jau yra?
         $rez = mysqli_query($jungtis, "SELECT id FROM vartotojai WHERE elPastas='" . valyti($el) . "'");
         if (mysqli_num_rows($rez) > 0) {
             $klaida = "Toks el. paštas jau registruotas.";
         } else {
-            // viskas gerai - įrašome (slaptažodis šifruojamas)
             $hash = password_hash($slaptazodis, PASSWORD_DEFAULT);
             mysqli_query($jungtis, "INSERT INTO vartotojai (vardas, elPastas, slaptazodis, role)
                 VALUES ('" . valyti($vardas) . "', '" . valyti($el) . "', '$hash', '$tipas')");
@@ -38,7 +33,6 @@ if (isset($_POST['registruoti'])) {
     }
 }
 
-// ---------- 2. PASLAUGOS PRIDĖJIMAS ----------
 if (isset($_POST['paslauga'])) {
     $pav = trim($_POST['pavadinimas']);
     $kaina = str_replace(",", ".", trim($_POST['kaina']));
@@ -54,7 +48,6 @@ if (isset($_POST['paslauga'])) {
     }
 }
 
-// ---------- 3. VYKDYTOJO PRISKYRIMAS / KEITIMAS ----------
 if (isset($_POST['priskirti'])) {
     $uzsakymas = (int)$_POST['uzs'];
     $technikas = (int)$_POST['tech'];
@@ -74,8 +67,6 @@ if (isset($_POST['priskirti'])) {
     }
 }
 
-// ---------- 4. UŽSAKYMŲ FILTRAI (iš adreso eilutės) ----------
-// rodinys: "nauji" (neįvykdyti) arba "seni" (pabaigti)
 $rodinys = "nauji";
 if (isset($_GET['rodinys']) && $_GET['rodinys'] == "seni") { $rodinys = "seni"; }
 $f_tech = 0;
@@ -83,17 +74,13 @@ if (isset($_GET['technikas'])) { $f_tech = (int)$_GET['technikas']; }
 $f_pasl = 0;
 if (isset($_GET['paslauga'])) { $f_pasl = (int)$_GET['paslauga']; }
 
-// ---------- DUOMENYS PUSLAPIUI ----------
-// technikų sąrašas
 $technikai = array();
 $rez = mysqli_query($jungtis, "SELECT id, vardas FROM vartotojai WHERE role='technikas'");
 while ($eilute = mysqli_fetch_assoc($rez)) { $technikai[] = $eilute; }
-// paslaugų sąrašas
 $paslaugos = array();
 $rez = mysqli_query($jungtis, "SELECT id, pavadinimas, kaina FROM paslaugos");
 while ($eilute = mysqli_fetch_assoc($rez)) { $paslaugos[] = $eilute; }
 
-// užsakymų skaičiai pagal būseną
 function kiek($busena) {
     global $jungtis;
     $rez = mysqli_query($jungtis, "SELECT COUNT(*) AS n FROM uzsakymai WHERE busena='$busena'");
@@ -109,7 +96,6 @@ virsus("Administratoriaus aplinka");
 klaida($klaida);
 ?>
 
-<!-- Suvestinės kortelės -->
 <div class="statai">
   <div class="stat" style="border-color:#3b5bdb"><b><?php echo $n_nauja; ?></b>Nauji užsakymai</div>
   <div class="stat" style="border-color:#e0a800"><b><?php echo $n_priskirta; ?></b>Priskirti</div>
@@ -117,7 +103,6 @@ klaida($klaida);
   <div class="stat" style="border-color:#2f9e44"><b><?php echo $n_ivykdyta; ?></b>Įvykdyti</div>
 </div>
 
-<!-- ===== UŽSAKYMAI ===== -->
 <div class="kortele" id="uzsakymai">
 <h3>Užsakymai</h3>
 
@@ -126,7 +111,6 @@ klaida($klaida);
   <a href="administratorius.php?rodinys=seni#uzsakymai" <?php if ($rodinys == "seni") { echo 'class="aktyvus"'; } ?>>Pabaigti užsakymai (<?php echo $n_ivykdyta; ?>)</a>
 </div>
 
-<!-- Filtrai -->
 <form method="get" action="administratorius.php#uzsakymai" class="forma">
   <input type="hidden" name="rodinys" value="<?php echo $rodinys; ?>">
   <label>Technikas
@@ -156,7 +140,6 @@ klaida($klaida);
 <br>
 
 <?php
-// sudarome užklausą pagal pasirinktą rodinį ir filtrus
 if ($rodinys == "seni") {
     $kur = "u.busena = 'ivykdyta'";
 } else {
@@ -214,7 +197,6 @@ if (mysqli_num_rows($rez) == 0) {
 <?php } ?>
 </div>
 
-<!-- ===== PASLAUGOS ===== -->
 <div class="kortele" id="paslaugos">
 <h3>Paslaugos</h3>
 <form method="post" class="forma">
@@ -236,7 +218,6 @@ if (mysqli_num_rows($rez) == 0) {
 </div>
 </div>
 
-<!-- ===== VARTOTOJAI ===== -->
 <div class="kortele" id="vartotojai">
 <h3>Vartotojai</h3>
 <form method="post" class="forma">

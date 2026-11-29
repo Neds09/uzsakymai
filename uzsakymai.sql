@@ -3,7 +3,6 @@ DROP DATABASE IF EXISTS uzsakymai;
 CREATE DATABASE uzsakymai CHARACTER SET utf8mb4 COLLATE utf8mb4_lithuanian_ci;
 USE uzsakymai;
 
--- ============ LENTELĖS ============
 CREATE TABLE vartotojai (
   id INT AUTO_INCREMENT PRIMARY KEY,
   vardas VARCHAR(100) NOT NULL,
@@ -34,7 +33,6 @@ CREATE TABLE uzsakymai (
   FOREIGN KEY (technikasId) REFERENCES vartotojai(id)
 );
 
--- ============ TESTINIAI DUOMENYS (visų vartotojų slaptažodis: 1) ============
 INSERT INTO vartotojai (vardas, elPastas, slaptazodis, role) VALUES
 ('Administratorius', 'administratorius@test.lt', '$2y$10$7AJ6oIjC3G/Hbsp7tlkFguHfZ8vZVVBX7o.UQQIwzsQMWcd5K4iMu', 'administratorius'),
 ('Tomas Technikas', 'technikas@test.lt', '$2y$10$7AJ6oIjC3G/Hbsp7tlkFguHfZ8vZVVBX7o.UQQIwzsQMWcd5K4iMu', 'technikas'),

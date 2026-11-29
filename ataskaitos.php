@@ -12,7 +12,6 @@ if ($rodyti) {
     elseif ($iki != "" && strtotime($iki) === false) { $klaida = "Neteisingas datos „Iki“ formatas."; }
     elseif ($nuo != "" && $iki != "" && $nuo > $iki) { $klaida = "Data „Nuo“ negali būti vėlesnė už datą „Iki“."; }
 }
-// minutės -> "X val. Y min."
 function trukme($min) {
     if ($min === null) { return "-"; }
     return floor($min / 60) . " val. " . ($min % 60) . " min.";

@@ -1,5 +1,4 @@
 <?php
-// PDF sąskaita už įvykdytą užsakymą (biblioteka tFPDF palaiko lietuviškas raides)
 include "nustatymai.php";
 if (!isset($_SESSION['vartotojas']) || ($_SESSION['vartotojas']['role'] != 'administratorius' && $_SESSION['vartotojas']['role'] != 'klientas')) {
     header("Location: index.php"); exit;
